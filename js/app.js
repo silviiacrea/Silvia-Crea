@@ -171,7 +171,9 @@ async function getSheet(name){
 function applyShopAccessImage(url){
   const frame=$(".shop-access-frame"),img=$("#shop-access-image"),placeholder=$("#shop-access-placeholder");
   if(!frame||!img||!placeholder)return;
-  const source=workerImage(url);
+  // Imagen de portada de tienda: se transforma con el modo dedicado del Worker,
+  // para recorte de relleno y logo en la esquina inferior derecha.
+  const source=workerImage(url).replace(/\?wm=card(?=$|#)/,"?wm=shop");
   if(source){img.onerror=()=>{img.style.display="none";placeholder.style.display="grid";};img.src=source;img.style.display="block";placeholder.style.display="none";}
   else{img.onerror=null;img.removeAttribute("src");img.style.display="none";placeholder.style.display="grid";}
 }
