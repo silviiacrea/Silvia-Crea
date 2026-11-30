@@ -34,6 +34,21 @@
       "album": "jengibre",
       "categoria": "Amigurumis",
       "descripcionFicha": ""
+    },
+    {
+      "nombre": "Llavero bastón navideño",
+      "descripcion": "Llaveros de bastones navideños hechos a crochet",
+      "precio": 5,
+      "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/bastones/bastones2.jpg",
+      "stock": 26,
+      "descripcionCompleta": "Llaveros de bastones navideños hechos a crochet. Disponibles en tres colores: Rojo, verde y lila.",
+      "imagenGrande": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/bastones/bastones2.jpg",
+      "destacado": true,
+      "oferta": false,
+      "precioOferta": "",
+      "album": "bastones",
+      "categoria": "Crochet",
+      "descripcionFicha": ""
     }
   ],
   "especialidades": [
@@ -128,10 +143,21 @@
       "descripcionFicha": "",
       "album": "",
       "categoria": "Amigurumis"
+    },
+    {
+      "nombre": "Llavero bastones de caramelo",
+      "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/bastones/bastones1.jpg",
+      "descripcion": "Llaveros de bastones navideños hechos a crochet",
+      "descripcionCompleta": "Llaveros de bastones navideños hechos a crochet",
+      "imagenGrande": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/bastones/bastones1.jpg",
+      "descripcionFicha": "",
+      "album": "",
+      "categoria": "Crochet"
     }
   ],
   "categoriasTienda": [
     "Amigurumis",
+    "Crochet",
     "Felting"
   ],
   "categoriasTrabajos": [
