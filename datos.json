@@ -6,7 +6,7 @@
   "imagenTiendaInicio": "",
   "catalogo": [
     {
-      "nombre": "Gnomo Navideño",
+      "nombre": "Gnomo navideño",
       "descripcion": "Muñeco navideño hecho a mano con técnica felting.",
       "precio": 10,
       "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/gnomos/gnomosnavide%C3%B1os.jpg",
@@ -21,10 +21,10 @@
       "descripcionFicha": ""
     },
     {
-      "nombre": "Próximamente...",
+      "nombre": "Muñeco de jengibre",
       "descripcion": "En proceso",
       "precio": 0,
-      "imagen": "",
+      "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/jengibre/jengibre.jpg",
       "stock": 0,
       "descripcionCompleta": "En proceso",
       "imagenGrande": "",
