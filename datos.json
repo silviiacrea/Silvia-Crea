@@ -7,7 +7,7 @@
   "catalogo": [
     {
       "nombre": "Gnomo navideño",
-      "descripcion": "Muñeco navideño hecho a mano con técnica felting.",
+      "descripcion": "Gnomo navideño hecho a mano con técnica felting.",
       "precio": 10,
       "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/gnomos/gnomosnavide%C3%B1os.jpg",
       "stock": 15,
@@ -21,12 +21,12 @@
       "descripcionFicha": ""
     },
     {
-      "nombre": "Muñeco de jengibre",
-      "descripcion": "En proceso",
-      "precio": 0,
+      "nombre": "Amigurumi Muñeco de jengibre",
+      "descripcion": "Muñeco de jengibre hecho a mano a crochet",
+      "precio": 18,
       "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/jengibre/jengibre.jpg",
-      "stock": 0,
-      "descripcionCompleta": "En proceso",
+      "stock": 1,
+      "descripcionCompleta": "Muñeco de jengibre hecho a mano a crochet. Medidas: 14cm x 10cm",
       "imagenGrande": "",
       "destacado": false,
       "oferta": false,
