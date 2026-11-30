@@ -17,7 +17,7 @@
       "oferta": true,
       "precioOferta": 8,
       "album": "gnomos",
-      "categoria": "",
+      "categoria": "Felting",
       "descripcionFicha": ""
     },
     {
@@ -27,12 +27,12 @@
       "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/jengibre/jengibre.jpg",
       "stock": 1,
       "descripcionCompleta": "Muñeco de jengibre hecho a mano a crochet. Medidas: 14cm x 10cm",
-      "imagenGrande": "",
-      "destacado": false,
+      "imagenGrande": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/jengibre/jengibre.jpg",
+      "destacado": true,
       "oferta": false,
       "precioOferta": "",
-      "album": "",
-      "categoria": "",
+      "album": "jengibre",
+      "categoria": "Amigurumis",
       "descripcionFicha": ""
     }
   ],
@@ -120,7 +120,10 @@
       "categoria": "Crochet"
     }
   ],
-  "categoriasTienda": [],
+  "categoriasTienda": [
+    "Amigurumis",
+    "Felting"
+  ],
   "categoriasTrabajos": [
     "Amigurumis",
     "Crochet",
