@@ -2777,3 +2777,38 @@ body[data-page="home"] .home-slider-wrapper>#specialties-grid.has-slider>.item-c
  .footer-links { gap:5px 6px; }
  .footer-links a, .footer-links button { font-size:11px; padding:4px 5px; }
 }
+
+
+/* V78 — Alinear los botones de productos: oferta y destacado comparten altura. */
+#products-grid.balanced-card-grid > .item-card > .item-content {
+  position:relative!important;
+  box-sizing:border-box!important;
+  min-height:310px!important;
+  padding-bottom:76px!important;
+}
+#products-grid.balanced-card-grid > .item-card .item-meta {
+  box-sizing:border-box!important;
+  min-height:66px!important;
+  margin:5px 0 3px!important;
+  flex:0 0 66px!important;
+  justify-content:flex-start!important;
+}
+#products-grid.balanced-card-grid > .item-card .old-price-box {
+  height:18px!important; min-height:18px!important; margin:0 0 2px!important;
+  box-sizing:border-box!important;
+}
+#products-grid.balanced-card-grid > .item-card .current-price-box {
+  height:24px!important; min-height:24px!important; box-sizing:border-box!important;
+}
+#products-grid.balanced-card-grid > .item-card .stock-box {
+  height:18px!important; min-height:18px!important; margin-top:2px!important;
+  align-items:center!important; box-sizing:border-box!important;
+}
+#products-grid.balanced-card-grid > .item-card .item-actions {
+  position:absolute!important; left:12px!important; right:12px!important; bottom:18px!important;
+  margin:0!important; padding:0!important; min-height:42px!important;
+  display:flex!important; align-items:center!important; justify-content:center!important;
+}
+@media(max-width:700px){
+  #products-grid.balanced-card-grid > .item-card > .item-content { min-height:310px!important; }
+}
