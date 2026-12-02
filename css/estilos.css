@@ -2813,7 +2813,7 @@ body[data-page="home"] .home-slider-wrapper>#specialties-grid.has-slider>.item-c
   #products-grid.balanced-card-grid > .item-card > .item-content { min-height:310px!important; }
 }
 
-/* V80 · Fondo navideño: copos decorativos discretos, sin nodos ni animaciones adicionales. */
+/* V81 · Fondo navideño: copos decorativos discretos, sin nodos ni animaciones adicionales. */
 html.sc-navidad body{
  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22360%22%20height=%22360%22%20viewBox=%220%200%20360%20360%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23b99acb%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20opacity=%22.23%22%3E%3Cg%20transform=%22translate(64%2062)%20scale(1.05)%22%3E%3Cpath%20d=%22M0-18V18M-15.6-9L15.6%209M-15.6%209L15.6-9M0-18l-5%205m5-5%205%205M0%2018l-5-5m5%205%205-5M-15.6-9l7%200m-7%200%202%207M15.6%209l-7%200m7%200-2-7M-15.6%209l7%200m-7%200%202-7M15.6-9l-7%200m7%200-2%207%22/%3E%3C/g%3E%3Cg%20transform=%22translate(278%20130)%20scale(.72)%22%20stroke=%22%23d49bb5%22%3E%3Cpath%20d=%22M0-18V18M-15.6-9L15.6%209M-15.6%209L15.6-9M0-18l-5%205m5-5%205%205M0%2018l-5-5m5%205%205-5M-15.6-9l7%200m-7%200%202%207M15.6%209l-7%200m7%200-2-7M-15.6%209l7%200m-7%200%202-7M15.6-9l-7%200m7%200-2%207%22/%3E%3C/g%3E%3Cg%20transform=%22translate(130%20282)%20scale(.9)%22%3E%3Cpath%20d=%22M0-18V18M-15.6-9L15.6%209M-15.6%209L15.6-9M0-18l-5%205m5-5%205%205M0%2018l-5-5m5%205%205-5M-15.6-9l7%200m-7%200%202%207M15.6%209l-7%200m7%200-2-7M-15.6%209l7%200m-7%200%202-7M15.6-9l-7%200m7%200-2%207%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), var(--svg-emojis),
   radial-gradient(circle at 15% 15%, rgba(220,185,235,0.4), transparent 50%),
@@ -2822,10 +2822,11 @@ html.sc-navidad body{
  background-repeat:repeat,repeat,no-repeat,no-repeat;
  background-attachment:scroll;
 }
-.sc-xmas-garland{position:relative;z-index:49;width:100%;height:62px;margin:0;padding:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(248,242,250,.36),rgba(248,242,250,0));}
+/* V81 · Guirnalda navideña completa, fluida y sin recortes en escritorio ni móvil. */
+.sc-xmas-garland{position:relative;z-index:49;display:block;width:100%;height:clamp(76px,9vw,112px);margin:0;padding:0;overflow:visible;pointer-events:none;background:linear-gradient(180deg,rgba(248,242,250,.24),rgba(248,242,250,0));}
 .sc-xmas-garland svg{display:block;width:100%;height:100%;overflow:visible;}
 .sc-xmas-garland-bulb{transform-box:fill-box;transform-origin:center;animation:sc-xmas-twinkle 2.8s ease-in-out var(--bulb-delay,0s) infinite alternate;}
-@keyframes sc-xmas-twinkle{0%,100%{opacity:.72}50%{opacity:1;filter:brightness(1.24)}}
+@keyframes sc-xmas-twinkle{0%,100%{opacity:.78}50%{opacity:1;filter:brightness(1.18)}}
 .sc-xmas-snow{position:fixed;inset:0;z-index:9000;width:100%;height:100%;pointer-events:none;display:block;}
-@media(max-width:600px){.sc-xmas-garland{height:46px}.sc-xmas-garland svg{min-width:720px;position:relative;left:50%;width:150%;transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.sc-xmas-garland-bulb{animation:none;opacity:.9}}
+@media(max-width:600px){.sc-xmas-garland{height:76px}.sc-xmas-garland svg{width:100%;height:100%;min-width:0;position:static;transform:none}}
+@media(prefers-reduced-motion:reduce){.sc-xmas-garland-bulb{animation:none;opacity:.92}}

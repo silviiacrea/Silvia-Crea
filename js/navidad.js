@@ -1,4 +1,4 @@
-/* Silvia Crea · Modo Navidad V80
+/* Silvia Crea · Modo Navidad V81
    Nieve dibujada con Canvas2D (CPU, sin WebGL ni aceleración GPU obligatoria).
    Temporizador moderado, partículas lentas y decoración estática de fondo. */
 (()=>{
@@ -20,40 +20,64 @@
   if(!header)return;
   garland=document.createElement("div");garland.className="sc-xmas-garland";
   garland.setAttribute("aria-hidden","true");
-  const svg=svgEl("svg",{viewBox:"0 0 1200 76",preserveAspectRatio:"none",focusable:"false"});
-  // Guirnalda principal con caída suave.
-  svg.appendChild(svgEl("path",{d:"M-8 9 Q300 91 600 43 Q900 -5 1208 9",fill:"none",stroke:"#294c39","stroke-width":4,"stroke-linecap":"round"}));
-  svg.appendChild(svgEl("path",{d:"M-8 7 Q300 89 600 41 Q900 -7 1208 7",fill:"none",stroke:"#6f8e65","stroke-width":1.5,"stroke-linecap":"round",opacity:.9}));
-  // Ramitas de abeto a ambos lados del cable.
-  for(let x=14;x<=1186;x+=19){
-   const y=9+82*Math.sin(Math.PI*x/1200);
-   const g=svgEl("g",{stroke:x%2?"#315c3f":"#47744d","stroke-width":2.8,"stroke-linecap":"round",fill:"none"});
-   const dir=x<600?1:-1;
-   g.appendChild(svgEl("path",{d:`M${x} ${y} q${-dir*9} -8 ${-dir*17} -16 M${x} ${y} q${-dir*11} 3 ${-dir*20} 1 M${x} ${y} q${-dir*7} 10 ${-dir*15} 17`}));
-   g.appendChild(svgEl("path",{d:`M${x} ${y} q${dir*8} -8 ${dir*16} -15 M${x} ${y} q${dir*10} 4 ${dir*19} 2 M${x} ${y} q${dir*7} 10 ${dir*14} 16`}));
+  const svg=svgEl("svg",{viewBox:"0 0 1200 150",preserveAspectRatio:"none",focusable:"false"});
+  // Guirnalda nueva: composición completa dentro del lienzo, sin recortes en móvil.
+  const curve=x=>28+38*Math.sin(Math.PI*x/1200);
+  // Cable de luces y estructura principal de la guirnalda.
+  svg.appendChild(svgEl("path",{d:"M0 25 Q300 112 600 66 Q900 20 1200 25",fill:"none",stroke:"#5b4034","stroke-width":3.2,"stroke-linecap":"round"}));
+  svg.appendChild(svgEl("path",{d:"M0 21 Q300 108 600 62 Q900 16 1200 21",fill:"none",stroke:"#b58a54","stroke-width":1.2,"stroke-linecap":"round",opacity:.85}));
+  // Follaje de abeto: hojas individuales en dos direcciones y varias capas.
+  for(let x=10;x<=1190;x+=13){
+   const y=curve(x),phase=(x%26===0)?1:-1;
+   const g=svgEl("g",{fill:"none",strokeLinecap:"round",opacity:.98});
+   g.appendChild(svgEl("path",{d:`M${x} ${y} q${-phase*9} -8 ${-phase*20} -13 M${x} ${y} q${-phase*11} 0 ${-phase*22} 5 M${x} ${y} q${-phase*8} 9 ${-phase*17} 17`,stroke:x%3===0?"#244c36":"#356b43","stroke-width":3.1}));
+   g.appendChild(svgEl("path",{d:`M${x} ${y} q${phase*9} -8 ${phase*20} -13 M${x} ${y} q${phase*11} 0 ${phase*22} 5 M${x} ${y} q${phase*8} 9 ${phase*17} 17`,stroke:x%4===0?"#477e4c":"#2c5b3b","stroke-width":3.1}));
    svg.appendChild(g);
   }
-  // Pequeños conos, bayas rojas y adornos colgantes.
-  for(let x=65;x<1200;x+=130){
-   const y=9+82*Math.sin(Math.PI*x/1200);
-   const berry=svgEl("g",{fill:"#b94358",stroke:"#7f293b","stroke-width":1});
-   berry.appendChild(svgEl("circle",{cx:x-7,cy:y-7,r:4}));berry.appendChild(svgEl("circle",{cx:x,cy:y-10,r:4.2}));berry.appendChild(svgEl("circle",{cx:x+7,cy:y-6,r:3.8}));svg.appendChild(berry);
+  // Racimos de acebo con hojas y bayas rojas.
+  for(let i=0;i<10;i++){
+   const x=55+i*121,y=curve(x)+3;
+   const leaf=svgEl("g",{fill:i%2?"#28563a":"#386e45",stroke:"#1e482f","stroke-width":1.1});
+   leaf.appendChild(svgEl("path",{d:`M${x-4} ${y} q-24 -22 -31 -3 q12 17 31 3 M${x+4} ${y} q24 -22 31 -3 q-12 17 -31 3`}));
+   leaf.appendChild(svgEl("path",{d:`M${x-4} ${y} q-17 -5 -25 -3 M${x+4} ${y} q17 -5 25 -3`,fill:"none",stroke:"#a6bd82","stroke-width":1}));
+   svg.appendChild(leaf);
+   for(let b=0;b<3;b++)svg.appendChild(svgEl("circle",{cx:x+(b-1)*7,cy:y+7+(b%2)*4,r:4.3,fill:b===1?"#c83e4b":"#a92d3b",stroke:"#f2c5bd","stroke-width":.8}));
   }
-  const colors=["#d94c55","#e8c86b","#6cae82","#9b8bc7","#e8a9bf"];
-  for(let i=0;i<17;i++){
-   const x=35+i*70.5,y=9+82*Math.sin(Math.PI*x/1200),color=colors[i%colors.length];
-   svg.appendChild(svgEl("path",{d:`M${x} ${y+1} v${10+(i%3)*2}`,stroke:"#49634b","stroke-width":1.5,fill:"none"}));
-   const bulb=svgEl("g",{class:"sc-xmas-garland-bulb",style:`--bulb-delay:${-(i%6)*.31}s`});
-   bulb.appendChild(svgEl("path",{d:`M${x-3.5} ${y+10} h7 l-1.2 3 h-4.6 z`,fill:"#456148"}));
-   bulb.appendChild(svgEl("ellipse",{cx:x,cy:y+18,rx:4.2,ry:6.2,fill:color,stroke:"#fff4d8","stroke-width":1.1}));
-   bulb.appendChild(svgEl("ellipse",{cx:x-1.3,cy:y+15.5,rx:1.2,ry:2,fill:"#fff","fill-opacity":.7}));svg.appendChild(bulb);
+  // Lazos dorados y rojos, situados en puntos alternos.
+  for(let i=0;i<5;i++){
+   const x=120+i*240,y=curve(x)+10,c=i%2?"#c94b55":"#d9b66d";
+   const bow=svgEl("g",{fill:"none",stroke:c,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"});
+   bow.appendChild(svgEl("path",{d:`M${x} ${y} q-23 -22 -30 -5 q-5 15 30 5 q23 -22 30 -5 q5 15 -30 5 M${x} ${y+1} l-12 22 M${x} ${y+1} l13 22`}));
+   bow.appendChild(svgEl("circle",{cx:x,cy:y,r:4,fill:"#f1d89b",stroke:"#a57b45","stroke-width":1}));svg.appendChild(bow);
   }
-  // Adornos colgantes en forma de pequeñas bolas navideñas.
-  for(let i=0;i<8;i++){
-   const x=105+i*142,y=9+82*Math.sin(Math.PI*x/1200),cy=y+28+(i%2)*3;
-   svg.appendChild(svgEl("path",{d:`M${x} ${y+1} v${cy-y-7}`,stroke:"#8a6c58","stroke-width":1.4,fill:"none"}));
-   svg.appendChild(svgEl("circle",{cx:x,cy, r:6.3,fill:i%2?"#d7b6cf":"#d8a85e",stroke:"#fff0d6","stroke-width":1.2}));
-   svg.appendChild(svgEl("path",{d:`M${x-2.5} ${cy-2.5} q2 -2 4.5 0`,stroke:"#fff","stroke-width":1.1,fill:"none","stroke-linecap":"round"}));
+  // Bombillas cálidas y de colores, todas dentro del área visible.
+  const colors=["#e7bd58","#d84e59","#6ca77a","#a78ac6","#e8a7bd"];
+  for(let i=0;i<23;i++){
+   const x=24+i*52.3,y=curve(x)+2,color=colors[i%colors.length];
+   svg.appendChild(svgEl("path",{d:`M${x} ${y} q${i%2?2: -2} 7 0 12`,stroke:"#334b37","stroke-width":1.5,fill:"none"}));
+   const bulb=svgEl("g",{class:"sc-xmas-garland-bulb",style:`--bulb-delay:${-(i%7)*.27}s`});
+   bulb.appendChild(svgEl("rect",{x:x-3.5,y:y+9,width:7,height:4,rx:1.5,fill:"#405b3e"}));
+   bulb.appendChild(svgEl("path",{d:`M${x} ${y+12} C${x-10} ${y+17} ${x-6} ${y+29} ${x} ${y+29} C${x+7} ${y+29} ${x+10} ${y+17} ${x} ${y+12}Z`,fill:color,stroke:"#fff1d2","stroke-width":1.1}));
+   bulb.appendChild(svgEl("path",{d:`M${x-2} ${y+17} q-2 4 0 6`,stroke:"#fff","stroke-width":1.4,opacity:.8,fill:"none","stroke-linecap":"round"}));svg.appendChild(bulb);
+  }
+  // Adornos colgantes con bolas, campanas y pequeños destellos.
+  for(let i=0;i<9;i++){
+   const x=78+i*130,y=curve(x)+20,drop=18+(i%3)*7,cy=y+drop;
+   svg.appendChild(svgEl("path",{d:`M${x} ${y} v${drop}`,stroke:"#9b7955","stroke-width":1.5,fill:"none"}));
+   if(i%3===1){
+    svg.appendChild(svgEl("path",{d:`M${x-8} ${cy-5} q8 -5 16 0 l-2 14 q-6 7 -12 0 z`,fill:"#d8b45e",stroke:"#9a743c","stroke-width":1.2}));
+    svg.appendChild(svgEl("path",{d:`M${x-3} ${cy-7} q3 -5 6 0`,stroke:"#9a743c","stroke-width":2,fill:"none"}));
+   }else{
+    const col=i%2?"#c84755":"#d7b45d";
+    svg.appendChild(svgEl("circle",{cx:x,cy:cy+4,r:9,fill:col,stroke:"#fff0d6","stroke-width":1.5}));
+    svg.appendChild(svgEl("path",{d:`M${x-4} ${cy+1} q3 -4 6 0`,stroke:"#fff","stroke-width":1.5,fill:"none","stroke-linecap":"round"}));
+    svg.appendChild(svgEl("rect",{x:x-3,y:cy-7,width:6,height:4,rx:1,fill:"#c9a65d"}));
+   }
+  }
+  // Estrellitas discretas para rematar la composición.
+  for(let i=0;i<18;i++){
+   const x=35+i*66,y=curve(x)-12;
+   svg.appendChild(svgEl("path",{d:`M${x} ${y-4} l1.4 3 3.2 1 -3.2 1 -1.4 3 -1.3 -3 -3.2 -1 3.2 -1 z`,fill:"#f0d58b",opacity:.95}));
   }
   garland.appendChild(svg);header.insertAdjacentElement("afterend",garland);
  }
