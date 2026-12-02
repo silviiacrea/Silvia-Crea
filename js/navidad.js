@@ -1,4 +1,4 @@
-/* Silvia Crea · Modo Navidad V83
+/* Silvia Crea · Modo Navidad V84
    Decoración SVG ligera y nieve mediante animaciones CSS nativas.
    No utiliza Canvas, WebGL, requestAnimationFrame ni bucles JavaScript por fotograma. */
 (()=>{
@@ -78,7 +78,16 @@
    const x=25+i*57,y=12+(i%4)*8;
    svg.appendChild(svgEl("path",{d:`M${x} ${y-5}v10 M${x-4.3} ${y-2.5}l8.6 5 M${x-4.3} ${y+2.5}l8.6 -5`,stroke:"#fff7e8","stroke-width":1.8,"stroke-linecap":"round",opacity:.9}));
   }
-  garland.appendChild(svg);header.insertAdjacentElement("afterend",garland);
+  // En escritorio se repite el mismo adorno clásico de V82 en tres tramos
+  // para cubrir todo el ancho sin aumentar su altura. En móvil se muestra uno.
+  svg.classList.add("sc-xmas-garland-panel");
+  garland.appendChild(svg);
+  for(let i=1;i<3;i++){
+   const panel=svg.cloneNode(true);
+   panel.classList.add("sc-xmas-garland-panel");
+   garland.appendChild(panel);
+  }
+  header.insertAdjacentElement("afterend",garland);
  }
  function removeGarland(){if(garland){garland.remove();garland=null;}}
 
