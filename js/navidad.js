@@ -1,4 +1,4 @@
-/* Silvia Crea · Modo Navidad V85
+/* Silvia Crea · Modo Navidad V86
    Decoración SVG ligera y nieve mediante animaciones CSS nativas.
    No utiliza Canvas, WebGL, requestAnimationFrame ni bucles JavaScript por fotograma. */
 (()=>{
@@ -47,8 +47,12 @@
    const x=22+i*49.8,t=x/1440,y=30+112*Math.sin(Math.PI*t),drop=15+(i%3)*3;
    svg.appendChild(svgEl("path",{d:`M${x} ${y} q${i%2?2:-2} 8 0 ${drop+8}`,stroke:"#384d39","stroke-width":2,fill:"none"}));
    const timing=`--delay:${-(i%9)*.39}s;--duration:${3.4+(i%6)*.47}s`;
-   svg.appendChild(svgEl("circle",{cx:x,cy:y+drop+23,r:17,fill:bulbs[i%bulbs.length],opacity:.1,class:"sc-xmas-bulb-halo",style:timing}));
+   const halo=svgEl("circle",{cx:x,cy:y+drop+23,r:17,fill:bulbs[i%bulbs.length],opacity:.1,class:"sc-xmas-bulb-halo",style:timing});
+   const haloAnim=svgEl("animate",{attributeName:"opacity",values:"0.06;0.19;0.09;0.28;0.12;0.06",keyTimes:"0;0.2;0.42;0.58;0.8;1",dur:`${2.7+(i%7)*.43}s`,begin:`-${(i%8)*.31}s`,repeatCount:"indefinite",calcMode:"spline",keySplines:".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"});
+   halo.appendChild(haloAnim);svg.appendChild(halo);
    const b=svgEl("g",{class:"sc-xmas-garland-bulb",style:timing});
+   // SVG SMIL anima la intensidad de la bombilla independientemente de CSS/GPU.
+   b.appendChild(svgEl("animate",{attributeName:"opacity",values:".68;1;.76;.96;.7;1;.68",keyTimes:"0;.16;.34;.52;.7;.86;1",dur:`${2.9+(i%6)*.51}s`,begin:`-${(i%9)*.27}s`,repeatCount:"indefinite",calcMode:"spline",keySplines:".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"}));
    b.appendChild(svgEl("rect",{x:x-4,y:y+drop+4,width:8,height:5,rx:2,fill:"#526447"}));
    b.appendChild(svgEl("path",{d:`M${x} ${y+drop+8} C${x-12} ${y+drop+17} ${x-7} ${y+drop+34} ${x} ${y+drop+34} C${x+8} ${y+drop+34} ${x+12} ${y+drop+17} ${x} ${y+drop+8}Z`,fill:bulbs[i%bulbs.length],stroke:"#fff4d8","stroke-width":1.6}));
    b.appendChild(svgEl("ellipse",{cx:x-3,cy:y+drop+20,rx:2,ry:5,fill:"#fff",opacity:.65}));svg.appendChild(b);
