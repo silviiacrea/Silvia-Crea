@@ -1,4 +1,4 @@
-/* Silvia Crea · Modo Navidad V86
+/* Silvia Crea · Modo Navidad V87
    Decoración SVG ligera y nieve mediante animaciones CSS nativas.
    No utiliza Canvas, WebGL, requestAnimationFrame ni bucles JavaScript por fotograma. */
 (()=>{
@@ -97,6 +97,37 @@
  }
  function removeGarland(){if(garland){garland.remove();garland=null;}}
 
+ function decoratePages(){
+  // Detalles estáticos y ligeros: no crean capas sobre los controles ni el contenido.
+  document.querySelectorAll(".page-hero, .hero, .detail-layout").forEach(el=>{
+   if(el.querySelector(":scope > .sc-xmas-page-sprig"))return;
+   const sprig=document.createElement("span");
+   sprig.className="sc-xmas-page-sprig";
+   sprig.setAttribute("aria-hidden","true");
+   sprig.innerHTML='<span class="sc-xmas-sprig-left">❧</span><span class="sc-xmas-sprig-right">❧</span>';
+   el.appendChild(sprig);
+  });
+  document.querySelectorAll(".section-heading").forEach(el=>{
+   if(el.querySelector(":scope > .sc-xmas-heading-flourish"))return;
+   const flourish=document.createElement("span");
+   flourish.className="sc-xmas-heading-flourish";
+   flourish.setAttribute("aria-hidden","true");
+   flourish.textContent="✦  ·  ❄  ·  ✦";
+   el.insertBefore(flourish,el.firstChild);
+  });
+  const footer=document.querySelector(".site-footer");
+  if(footer&&!footer.querySelector(":scope > .sc-xmas-footer-flourish")){
+   const ornament=document.createElement("div");
+   ornament.className="sc-xmas-footer-flourish";
+   ornament.setAttribute("aria-hidden","true");
+   ornament.textContent="✧  ❄  ✧  ❄  ✧";
+   footer.insertBefore(ornament,footer.firstChild);
+  }
+ }
+ function clearPageDecorations(){
+  document.querySelectorAll(".sc-xmas-page-sprig,.sc-xmas-heading-flourish,.sc-xmas-footer-flourish").forEach(el=>el.remove());
+ }
+
  // Copo SVG de seis brazos con ramificaciones. El movimiento se calcula
  // con un temporizador JS y cambios de top/left: no depende de CSS animations,
  // Canvas, WebGL, requestAnimationFrame ni de la aceleración por hardware.
@@ -146,7 +177,7 @@
  function removeSnow(){stopSnowClock();flakes=[];if(snowLayer){snowLayer.remove();snowLayer=null;}}
  function activate(value){
   value=!!value;if(value===enabled)return;enabled=value;document.documentElement.classList.toggle("sc-navidad",value);
-  if(value){makeGarland();makeSnow();}else{removeGarland();removeSnow();}
+  if(value){makeGarland();makeSnow();decoratePages();}else{removeGarland();removeSnow();clearPageDecorations();}
  }
  async function refresh(){
   if(document.hidden)return;
