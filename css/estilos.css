@@ -2813,20 +2813,26 @@ body[data-page="home"] .home-slider-wrapper>#specialties-grid.has-slider>.item-c
   #products-grid.balanced-card-grid > .item-card > .item-content { min-height:310px!important; }
 }
 
-/* V81 · Fondo navideño: copos decorativos discretos, sin nodos ni animaciones adicionales. */
+
+/* Copos decorativos integrados en el fondo artesanal, además de los iconos habituales. */
 html.sc-navidad body{
- background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22360%22%20height=%22360%22%20viewBox=%220%200%20360%20360%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23b99acb%22%20stroke-width=%222.2%22%20stroke-linecap=%22round%22%20opacity=%22.23%22%3E%3Cg%20transform=%22translate(64%2062)%20scale(1.05)%22%3E%3Cpath%20d=%22M0-18V18M-15.6-9L15.6%209M-15.6%209L15.6-9M0-18l-5%205m5-5%205%205M0%2018l-5-5m5%205%205-5M-15.6-9l7%200m-7%200%202%207M15.6%209l-7%200m7%200-2-7M-15.6%209l7%200m-7%200%202-7M15.6-9l-7%200m7%200-2%207%22/%3E%3C/g%3E%3Cg%20transform=%22translate(278%20130)%20scale(.72)%22%20stroke=%22%23d49bb5%22%3E%3Cpath%20d=%22M0-18V18M-15.6-9L15.6%209M-15.6%209L15.6-9M0-18l-5%205m5-5%205%205M0%2018l-5-5m5%205%205-5M-15.6-9l7%200m-7%200%202%207M15.6%209l-7%200m7%200-2-7M-15.6%209l7%200m-7%200%202-7M15.6-9l-7%200m7%200-2%207%22/%3E%3C/g%3E%3Cg%20transform=%22translate(130%20282)%20scale(.9)%22%3E%3Cpath%20d=%22M0-18V18M-15.6-9L15.6%209M-15.6%209L15.6-9M0-18l-5%205m5-5%205%205M0%2018l-5-5m5%205%205-5M-15.6-9l7%200m-7%200%202%207M15.6%209l-7%200m7%200-2-7M-15.6%209l7%200m-7%200%202-7M15.6-9l-7%200m7%200-2%207%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), var(--svg-emojis),
-  radial-gradient(circle at 15% 15%, rgba(220,185,235,0.4), transparent 50%),
-  radial-gradient(circle at 85% 85%, rgba(240,195,215,0.4), transparent 50%);
- background-size:360px 360px,400px 400px,auto,auto;
- background-repeat:repeat,repeat,no-repeat,no-repeat;
- background-attachment:scroll;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23b99acb' stroke-width='2' stroke-linecap='round' opacity='.22'%3E%3Cg transform='translate(52 62)'%3E%3Cpath d='M0-17V17M-15-8.5L15 8.5M-15 8.5L15-8.5M0-17l-4 5m4-5 4 5M0 17l-4-5m4 5 4-5M-15-8.5l7 0m-7 0 2 6M15 8.5l-7 0m7 0-2-6M-15 8.5l7 0m-7 0 2-6M15-8.5l-7 0m7 0-2 6'/%3E%3C/g%3E%3Cg transform='translate(245 145) scale(.72)' stroke='%23d49bb5'%3E%3Cpath d='M0-17V17M-15-8.5L15 8.5M-15 8.5L15-8.5M0-17l-4 5m4-5 4 5M0 17l-4-5m4 5 4-5M-15-8.5l7 0m-7 0 2 6M15 8.5l-7 0m7 0-2-6M-15 8.5l7 0m-7 0 2-6M15-8.5l-7 0m7 0-2 6'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23c9a7d8' opacity='.22'%3E%3Cpath d='M160 35l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM82 242l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM270 280l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/g%3E%3C/svg%3E"),var(--svg-emojis),radial-gradient(circle at 15% 15%,rgba(220,185,235,.4),transparent 50%),radial-gradient(circle at 85% 85%,rgba(240,195,215,.4),transparent 50%);
+ background-size:320px 320px,400px 400px,auto,auto;background-repeat:repeat,repeat,no-repeat,no-repeat;background-attachment:scroll;
 }
-/* V81 · Guirnalda navideña completa, fluida y sin recortes en escritorio ni móvil. */
-.sc-xmas-garland{position:relative;z-index:49;display:block;width:100%;height:clamp(76px,9vw,112px);margin:0;padding:0;overflow:visible;pointer-events:none;background:linear-gradient(180deg,rgba(248,242,250,.24),rgba(248,242,250,0));}
-.sc-xmas-garland svg{display:block;width:100%;height:100%;overflow:visible;}
-.sc-xmas-garland-bulb{transform-box:fill-box;transform-origin:center;animation:sc-xmas-twinkle 2.8s ease-in-out var(--bulb-delay,0s) infinite alternate;}
-@keyframes sc-xmas-twinkle{0%,100%{opacity:.78}50%{opacity:1;filter:brightness(1.18)}}
-.sc-xmas-snow{position:fixed;inset:0;z-index:9000;width:100%;height:100%;pointer-events:none;display:block;}
-@media(max-width:600px){.sc-xmas-garland{height:76px}.sc-xmas-garland svg{width:100%;height:100%;min-width:0;position:static;transform:none}}
-@media(prefers-reduced-motion:reduce){.sc-xmas-garland-bulb{animation:none;opacity:.92}}
+/* V82 · Navidad inspirada en el logotipo Silvia Crea: abeto, acebo, flor de pascua, lazos y nieve. */
+.sc-xmas-garland{position:relative;z-index:49;display:block;width:100%;margin:0;padding:0;overflow:visible;pointer-events:none;background:linear-gradient(180deg,rgba(248,242,250,.34),rgba(255,249,250,.10));line-height:0;}
+.sc-xmas-garland svg{display:block;width:100%;height:auto;max-height:150px;overflow:visible;}
+.sc-xmas-garland-bulb{transform-box:fill-box;transform-origin:center;animation:sc-xmas-glow 3.2s ease-in-out var(--delay,0s) infinite alternate;}
+@keyframes sc-xmas-glow{0%,100%{opacity:.78}50%{opacity:1;filter:brightness(1.16) drop-shadow(0 0 3px currentColor)}}
+.sc-xmas-snow-layer{position:fixed;inset:0;z-index:8999;overflow:hidden;pointer-events:none;contain:strict;}
+.sc-xmas-flake{position:absolute;top:0;left:0;width:var(--flake-size);height:var(--flake-size);display:block;animation:sc-xmas-fall var(--fall-duration) linear var(--fall-delay) infinite;pointer-events:none;}
+.sc-xmas-flake svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 2px rgba(111,91,143,.22));animation:sc-xmas-sway var(--sway) ease-in-out infinite alternate;}
+@keyframes sc-xmas-fall{0%{transform:translateY(-15vh) translateX(0)}100%{transform:translateY(115vh) translateX(var(--drift))}}
+@keyframes sc-xmas-sway{0%{transform:rotate(0deg) scale(.92)}100%{transform:rotate(100deg) scale(1.06)}}
+/* Detalles de marca navideños: pequeños acentos, sin alterar tamaños ni distribución. */
+html.sc-navidad .section-heading h2::after{content:" ✧";color:#c79bda;text-shadow:0 1px 0 #fff;font-size:.72em;white-space:nowrap;}
+html.sc-navidad .site-footer{border-top:3px solid rgba(191,151,210,.62);background-image:radial-gradient(circle at 8% 18%,rgba(211,74,95,.12) 0 4px,transparent 5px),radial-gradient(circle at 92% 18%,rgba(185,151,218,.16) 0 5px,transparent 6px);}
+html.sc-navidad .site-footer::before{content:"✦  ❄  ♡  ✿  ❄  ✦";display:block;text-align:center;color:#a77acb;letter-spacing:.65em;font-size:17px;padding:12px 8px 2px;opacity:.82;pointer-events:none;}
+html.sc-navidad .btn-primary{box-shadow:0 3px 12px rgba(180,105,154,.16);}
+@media(max-width:600px){.sc-xmas-garland svg{width:100%;max-height:none}.sc-xmas-flake{opacity:.72!important}}
+@media(prefers-reduced-motion:reduce){.sc-xmas-garland-bulb,.sc-xmas-flake,.sc-xmas-flake svg{animation:none!important}.sc-xmas-flake{top:var(--static-top)!important;transform:none!important;}}

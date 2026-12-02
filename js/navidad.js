@@ -1,155 +1,121 @@
-/* Silvia Crea · Modo Navidad V81
-   Nieve dibujada con Canvas2D (CPU, sin WebGL ni aceleración GPU obligatoria).
-   Temporizador moderado, partículas lentas y decoración estática de fondo. */
+/* Silvia Crea · Modo Navidad V82
+   Decoración SVG ligera y nieve mediante animaciones CSS nativas.
+   No utiliza Canvas, WebGL, requestAnimationFrame ni bucles JavaScript por fotograma. */
 (()=>{
  "use strict";
  const DATA_URL=new URL("/datos.json",location.origin).href;
- const REDUCED=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
- let enabled=null,canvas=null,ctx=null,timer=0,flakes=[],width=0,height=0,last=0,garland=null;
- const MAX_FLAKES=()=>Math.min(38,Math.max(22,Math.round((innerWidth||900)/30)));
+ let enabled=null,garland=null,snowLayer=null;
+ const NS="http://www.w3.org/2000/svg";
  const rand=(a,b)=>a+Math.random()*(b-a);
+ const svgEl=(name,attrs={})=>{const el=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
 
- function svgEl(name,attrs={}){
-  const el=document.createElementNS("http://www.w3.org/2000/svg",name);
-  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
-  return el;
+ function flower(svg,x,y,scale=1){
+  const g=svgEl("g",{transform:`translate(${x} ${y}) scale(${scale})`});
+  for(let i=0;i<10;i++)g.appendChild(svgEl("path",{d:"M0 0 C-12 -12 -10 -28 0 -35 C10 -28 12 -12 0 0",transform:`rotate(${i*36})`,fill:i%2?"#d83e54":"#ef6877",stroke:"#9c2445","stroke-width":1.5}));
+  g.appendChild(svgEl("circle",{r:7,fill:"#e7bd58",stroke:"#fff0bd","stroke-width":2}));
+  for(let i=0;i<7;i++)g.appendChild(svgEl("circle",{cx:Math.cos(i*Math.PI/3.5)*4,cy:Math.sin(i*Math.PI/3.5)*4,r:1.7,fill:"#fff0b0"}));
+  svg.appendChild(g);
+ }
+ function holly(svg,x,y,scale=1){
+  const g=svgEl("g",{transform:`translate(${x} ${y}) scale(${scale})`});
+  g.appendChild(svgEl("path",{d:"M0 0 C-25 -30 -48 -20 -38 -3 C-32 8 -16 10 0 0 C16 10 32 8 38 -3 C48 -20 25 -30 0 0Z",fill:"#285d3b",stroke:"#173e2b","stroke-width":2}));
+  g.appendChild(svgEl("path",{d:"M0 0 L-29 -14 M0 0 L29 -14",stroke:"#a4c18a","stroke-width":1.5,fill:"none"}));
+  [[-7,7],[5,8],[0,16]].forEach(([bx,by],i)=>g.appendChild(svgEl("circle",{cx:bx,cy:by,r:5.5,fill:i===1?"#e94d58":"#bb243d",stroke:"#f5b5a9","stroke-width":1.2})));
+  svg.appendChild(g);
  }
  function makeGarland(){
   if(garland)return;
-  const header=document.querySelector("header.site-header");
-  if(!header)return;
-  garland=document.createElement("div");garland.className="sc-xmas-garland";
-  garland.setAttribute("aria-hidden","true");
-  const svg=svgEl("svg",{viewBox:"0 0 1200 150",preserveAspectRatio:"none",focusable:"false"});
-  // Guirnalda nueva: composición completa dentro del lienzo, sin recortes en móvil.
-  const curve=x=>28+38*Math.sin(Math.PI*x/1200);
-  // Cable de luces y estructura principal de la guirnalda.
-  svg.appendChild(svgEl("path",{d:"M0 25 Q300 112 600 66 Q900 20 1200 25",fill:"none",stroke:"#5b4034","stroke-width":3.2,"stroke-linecap":"round"}));
-  svg.appendChild(svgEl("path",{d:"M0 21 Q300 108 600 62 Q900 16 1200 21",fill:"none",stroke:"#b58a54","stroke-width":1.2,"stroke-linecap":"round",opacity:.85}));
-  // Follaje de abeto: hojas individuales en dos direcciones y varias capas.
-  for(let x=10;x<=1190;x+=13){
-   const y=curve(x),phase=(x%26===0)?1:-1;
-   const g=svgEl("g",{fill:"none",strokeLinecap:"round",opacity:.98});
-   g.appendChild(svgEl("path",{d:`M${x} ${y} q${-phase*9} -8 ${-phase*20} -13 M${x} ${y} q${-phase*11} 0 ${-phase*22} 5 M${x} ${y} q${-phase*8} 9 ${-phase*17} 17`,stroke:x%3===0?"#244c36":"#356b43","stroke-width":3.1}));
-   g.appendChild(svgEl("path",{d:`M${x} ${y} q${phase*9} -8 ${phase*20} -13 M${x} ${y} q${phase*11} 0 ${phase*22} 5 M${x} ${y} q${phase*8} 9 ${phase*17} 17`,stroke:x%4===0?"#477e4c":"#2c5b3b","stroke-width":3.1}));
+  const header=document.querySelector("header.site-header");if(!header)return;
+  garland=document.createElement("div");garland.className="sc-xmas-garland";garland.setAttribute("aria-hidden","true");
+  const svg=svgEl("svg",{viewBox:"0 0 1440 230",role:"presentation",focusable:"false","aria-hidden":"true"});
+  // Doble cordón dorado con una caída central suave.
+  svg.appendChild(svgEl("path",{d:"M0 30 C220 48 330 125 520 132 C700 142 740 142 920 132 C1110 125 1220 48 1440 30",fill:"none",stroke:"#49352f","stroke-width":7,"stroke-linecap":"round"}));
+  svg.appendChild(svgEl("path",{d:"M0 27 C220 45 330 122 520 129 C700 139 740 139 920 129 C1110 122 1220 45 1440 27",fill:"none",stroke:"#d8b86e","stroke-width":2.5,"stroke-linecap":"round"}));
+  // Ramas de abeto a ambos lados de cada tramo: agujas finas y densas.
+  for(let x=8;x<1440;x+=17){
+   const t=x/1440,y=30+112*Math.sin(Math.PI*t),direction=(Math.floor(x/17)%2?1:-1);
+   const g=svgEl("g",{transform:`translate(${x} ${y}) rotate(${direction*10})`,fill:"none","stroke-linecap":"round"});
+   for(let j=0;j<4;j++){
+    const yy=(j-1.5)*3;
+    g.appendChild(svgEl("path",{d:`M0 ${yy} l${-direction*(13+j%2*4)} ${-11-j%2*2} M0 ${yy} l${-direction*(17+j%2*3)} 1 M0 ${yy} l${-direction*(12+j%2*4)} ${12+j%2*2}`,stroke:j%2?"#3f8150":"#285b3c","stroke-width":2.8}));
+   }
    svg.appendChild(g);
   }
-  // Racimos de acebo con hojas y bayas rojas.
-  for(let i=0;i<10;i++){
-   const x=55+i*121,y=curve(x)+3;
-   const leaf=svgEl("g",{fill:i%2?"#28563a":"#386e45",stroke:"#1e482f","stroke-width":1.1});
-   leaf.appendChild(svgEl("path",{d:`M${x-4} ${y} q-24 -22 -31 -3 q12 17 31 3 M${x+4} ${y} q24 -22 31 -3 q-12 17 -31 3`}));
-   leaf.appendChild(svgEl("path",{d:`M${x-4} ${y} q-17 -5 -25 -3 M${x+4} ${y} q17 -5 25 -3`,fill:"none",stroke:"#a6bd82","stroke-width":1}));
-   svg.appendChild(leaf);
-   for(let b=0;b<3;b++)svg.appendChild(svgEl("circle",{cx:x+(b-1)*7,cy:y+7+(b%2)*4,r:4.3,fill:b===1?"#c83e4b":"#a92d3b",stroke:"#f2c5bd","stroke-width":.8}));
+  // Luces cálidas y pastel colgantes a lo largo de toda la guirnalda.
+  const bulbs=["#ffd56b","#ef5968","#9ed7b0","#c6a3e6","#f3a8c6"];
+  for(let i=0;i<29;i++){
+   const x=22+i*49.8,t=x/1440,y=30+112*Math.sin(Math.PI*t),drop=15+(i%3)*3;
+   svg.appendChild(svgEl("path",{d:`M${x} ${y} q${i%2?2:-2} 8 0 ${drop+8}`,stroke:"#384d39","stroke-width":2,fill:"none"}));
+   const b=svgEl("g",{class:"sc-xmas-garland-bulb",style:`--delay:${-(i%8)*.31}s`});
+   b.appendChild(svgEl("rect",{x:x-4,y:y+drop+4,width:8,height:5,rx:2,fill:"#526447"}));
+   b.appendChild(svgEl("path",{d:`M${x} ${y+drop+8} C${x-12} ${y+drop+17} ${x-7} ${y+drop+34} ${x} ${y+drop+34} C${x+8} ${y+drop+34} ${x+12} ${y+drop+17} ${x} ${y+drop+8}Z`,fill:bulbs[i%bulbs.length],stroke:"#fff4d8","stroke-width":1.6}));
+   b.appendChild(svgEl("ellipse",{cx:x-3,cy:y+drop+20,rx:2,ry:5,fill:"#fff",opacity:.65}));svg.appendChild(b);
   }
-  // Lazos dorados y rojos, situados en puntos alternos.
-  for(let i=0;i<5;i++){
-   const x=120+i*240,y=curve(x)+10,c=i%2?"#c94b55":"#d9b66d";
-   const bow=svgEl("g",{fill:"none",stroke:c,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"});
-   bow.appendChild(svgEl("path",{d:`M${x} ${y} q-23 -22 -30 -5 q-5 15 30 5 q23 -22 30 -5 q5 15 -30 5 M${x} ${y+1} l-12 22 M${x} ${y+1} l13 22`}));
-   bow.appendChild(svgEl("circle",{cx:x,cy:y,r:4,fill:"#f1d89b",stroke:"#a57b45","stroke-width":1}));svg.appendChild(bow);
-  }
-  // Bombillas cálidas y de colores, todas dentro del área visible.
-  const colors=["#e7bd58","#d84e59","#6ca77a","#a78ac6","#e8a7bd"];
-  for(let i=0;i<23;i++){
-   const x=24+i*52.3,y=curve(x)+2,color=colors[i%colors.length];
-   svg.appendChild(svgEl("path",{d:`M${x} ${y} q${i%2?2: -2} 7 0 12`,stroke:"#334b37","stroke-width":1.5,fill:"none"}));
-   const bulb=svgEl("g",{class:"sc-xmas-garland-bulb",style:`--bulb-delay:${-(i%7)*.27}s`});
-   bulb.appendChild(svgEl("rect",{x:x-3.5,y:y+9,width:7,height:4,rx:1.5,fill:"#405b3e"}));
-   bulb.appendChild(svgEl("path",{d:`M${x} ${y+12} C${x-10} ${y+17} ${x-6} ${y+29} ${x} ${y+29} C${x+7} ${y+29} ${x+10} ${y+17} ${x} ${y+12}Z`,fill:color,stroke:"#fff1d2","stroke-width":1.1}));
-   bulb.appendChild(svgEl("path",{d:`M${x-2} ${y+17} q-2 4 0 6`,stroke:"#fff","stroke-width":1.4,opacity:.8,fill:"none","stroke-linecap":"round"}));svg.appendChild(bulb);
-  }
-  // Adornos colgantes con bolas, campanas y pequeños destellos.
-  for(let i=0;i<9;i++){
-   const x=78+i*130,y=curve(x)+20,drop=18+(i%3)*7,cy=y+drop;
-   svg.appendChild(svgEl("path",{d:`M${x} ${y} v${drop}`,stroke:"#9b7955","stroke-width":1.5,fill:"none"}));
+  // Bolas esmaltadas, corazones y campanas colgantes.
+  for(let i=0;i<11;i++){
+   const x=80+i*128,t=x/1440,y=30+112*Math.sin(Math.PI*t),len=35+(i%3)*8,cy=y+len;
+   svg.appendChild(svgEl("path",{d:`M${x} ${y+4} v${len-3}`,stroke:"#a9824c","stroke-width":2,fill:"none"}));
    if(i%3===1){
-    svg.appendChild(svgEl("path",{d:`M${x-8} ${cy-5} q8 -5 16 0 l-2 14 q-6 7 -12 0 z`,fill:"#d8b45e",stroke:"#9a743c","stroke-width":1.2}));
-    svg.appendChild(svgEl("path",{d:`M${x-3} ${cy-7} q3 -5 6 0`,stroke:"#9a743c","stroke-width":2,fill:"none"}));
+    svg.appendChild(svgEl("path",{d:`M${x-10} ${cy-6} q10 -8 20 0 l-3 19 q-7 9 -14 0Z`,fill:"#e8c66f",stroke:"#9b713c","stroke-width":1.5}));
+    svg.appendChild(svgEl("path",{d:`M${x-5} ${cy+1} q5 5 10 0`,stroke:"#fff1c8","stroke-width":2,fill:"none"}));
    }else{
-    const col=i%2?"#c84755":"#d7b45d";
-    svg.appendChild(svgEl("circle",{cx:x,cy:cy+4,r:9,fill:col,stroke:"#fff0d6","stroke-width":1.5}));
-    svg.appendChild(svgEl("path",{d:`M${x-4} ${cy+1} q3 -4 6 0`,stroke:"#fff","stroke-width":1.5,fill:"none","stroke-linecap":"round"}));
-    svg.appendChild(svgEl("rect",{x:x-3,y:cy-7,width:6,height:4,rx:1,fill:"#c9a65d"}));
+    const c=i%2?"#d94c61":"#b89ad9";
+    svg.appendChild(svgEl("circle",{cx:x,cy:cy+4,r:12,fill:c,stroke:"#fff0dc","stroke-width":2}));
+    svg.appendChild(svgEl("path",{d:`M${x-5} ${cy+1} q3 -5 7 -1`,stroke:"#fff","stroke-width":2,fill:"none","stroke-linecap":"round"}));
+    svg.appendChild(svgEl("rect",{x:x-4,y:cy-10,width:8,height:5,rx:1,fill:"#d4b36b"}));
    }
   }
-  // Estrellitas discretas para rematar la composición.
-  for(let i=0;i<18;i++){
-   const x=35+i*66,y=curve(x)-12;
-   svg.appendChild(svgEl("path",{d:`M${x} ${y-4} l1.4 3 3.2 1 -3.2 1 -1.4 3 -1.3 -3 -3.2 -1 3.2 -1 z`,fill:"#f0d58b",opacity:.95}));
+  // Flores de pascua y acebo, inspiradas directamente en el logotipo.
+  flower(svg,165,94,.95);holly(svg,340,104,.82);flower(svg,720,154,.72);holly(svg,1090,104,.82);flower(svg,1275,90,.95);
+  // Lazos de cinta rosa y morada.
+  for(const [x,y,c] of [[470,130,"#d98cae"],[960,130,"#a77acb"]]){
+   const g=svgEl("g",{fill:"none",stroke:c,"stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round"});
+   g.appendChild(svgEl("path",{d:`M${x} ${y} C${x-38} ${y-35} ${x-64} ${y-4} ${x} ${y+2} C${x+64} ${y-4} ${x+38} ${y-35} ${x} ${y} M${x} ${y+2} l-18 29 M${x} ${y+2} l19 29`}));
+   g.appendChild(svgEl("circle",{cx:x,cy:y,r:7,fill:"#f4d7e6",stroke:c,"stroke-width":2}));svg.appendChild(g);
+  }
+  // Copos y destellos pequeños, distribuidos sin invadir el contenido.
+  for(let i=0;i<25;i++){
+   const x=25+i*57,y=12+(i%4)*8;
+   svg.appendChild(svgEl("path",{d:`M${x} ${y-5}v10 M${x-4.3} ${y-2.5}l8.6 5 M${x-4.3} ${y+2.5}l8.6 -5`,stroke:"#fff7e8","stroke-width":1.8,"stroke-linecap":"round",opacity:.9}));
   }
   garland.appendChild(svg);header.insertAdjacentElement("afterend",garland);
  }
  function removeGarland(){if(garland){garland.remove();garland=null;}}
 
+ // Copo SVG de seis brazos con ramificaciones, no puntos ni círculos simples.
+ function snowflakeSvg(){
+  const s=svgEl("svg",{viewBox:"-24 -24 48 48",focusable:"false","aria-hidden":"true"});
+  const g=svgEl("g",{fill:"none",stroke:"#fff", "stroke-width":2.15,"stroke-linecap":"round","stroke-linejoin":"round"});
+  for(let i=0;i<6;i++){
+   const a=i*Math.PI/3,dx=Math.sin(a),dy=-Math.cos(a),px=Math.cos(a),py=Math.sin(a);
+   const x=dx*19,y=dy*19,bx=dx*11,by=dy*11;
+   g.appendChild(svgEl("path",{d:`M0 0 L${x} ${y} M${bx} ${by} l${-px*6-dx*1} ${-py*6-dy*1} M${bx} ${by} l${px*6-dx*1} ${py*6-dy*1}`}));
+  }
+  s.appendChild(g);s.appendChild(svgEl("circle",{cx:0,cy:0,r:2.1,fill:"#fff"}));return s;
+ }
  function makeSnow(){
-  if(canvas)return;
-  canvas=document.createElement("canvas");canvas.className="sc-xmas-snow";canvas.setAttribute("aria-hidden","true");
-  canvas.setAttribute("role","presentation");document.body.appendChild(canvas);
-  // Alpha y resolución 1: Canvas2D se ejecuta también por CPU sin GPU.
-  ctx=canvas.getContext("2d",{alpha:true,desynchronized:true});
-  if(!ctx){canvas.remove();canvas=null;return;}
-  resize();
-  const count=MAX_FLAKES();
-  flakes=Array.from({length:count},()=>({x:rand(0,width),y:rand(-height,height),size:rand(3.2,8.4),speed:rand(8,15),drift:rand(-7,7),phase:rand(0,Math.PI*2),rotation:rand(0,Math.PI*2),spin:rand(-.22,.22),alpha:rand(.48,.88),arm:rand(.68,1.08)}));
-  drawSnow();
-  if(!REDUCED&&!document.hidden)start();
- }
- function resize(){
-  if(!canvas||!ctx)return;
-  width=Math.max(1,innerWidth||document.documentElement.clientWidth);height=Math.max(1,innerHeight||document.documentElement.clientHeight);
-  canvas.width=width;canvas.height=height;canvas.style.width=width+"px";canvas.style.height=height+"px";
- }
- function snowflake(f){
-  ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rotation);ctx.globalAlpha=f.alpha;
-  ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(.75,f.size*.13);ctx.lineCap="round";ctx.lineJoin="round";
-  const arm=f.size*f.arm;
-  for(let a=0;a<6;a++){
-   ctx.save();ctx.rotate(a*Math.PI/3);
-   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-arm);
-   const branch=arm*.34,tip=-arm*.68,side=arm*.23;
-   ctx.moveTo(0,tip);ctx.lineTo(-side,tip+branch*.55);
-   ctx.moveTo(0,tip);ctx.lineTo(side,tip+branch*.55);
-   ctx.moveTo(0,-arm*.36);ctx.lineTo(-side*.65,-arm*.53);
-   ctx.moveTo(0,-arm*.36);ctx.lineTo(side*.65,-arm*.53);
-   ctx.stroke();ctx.restore();
+  if(snowLayer)return;
+  snowLayer=document.createElement("div");snowLayer.className="sc-xmas-snow-layer";snowLayer.setAttribute("aria-hidden","true");
+  const count=innerWidth<600?14:22;
+  for(let i=0;i<count;i++){
+   const flake=document.createElement("span");flake.className="sc-xmas-flake";
+   const size=rand(12,30),duration=rand(22,39),delay=rand(-duration,0),drift=rand(-90,90);
+   flake.style.setProperty("--flake-size",size+"px");flake.style.setProperty("--static-top",rand(3,96)+"vh");flake.style.setProperty("--fall-duration",duration+"s");flake.style.setProperty("--fall-delay",delay+"s");flake.style.setProperty("--drift",drift+"px");flake.style.setProperty("--sway",rand(3,8)+"s");flake.style.left=rand(0,100)+"%";flake.style.opacity=rand(.48,.9).toFixed(2);flake.appendChild(snowflakeSvg());snowLayer.appendChild(flake);
   }
-  ctx.beginPath();ctx.arc(0,0,Math.max(.45,f.size*.09),0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.restore();
+  document.body.appendChild(snowLayer);
  }
- function drawSnow(){
-  if(!ctx||!enabled)return;
-  ctx.clearRect(0,0,width,height);
-  for(const f of flakes)snowflake(f);
- }
- function tick(){
-  timer=0;if(!enabled||document.hidden||REDUCED||!ctx)return;
-  const now=Date.now(),dt=Math.min(.09,Math.max(.025,(now-(last||now))/1000));last=now;
-  for(const f of flakes){
-   f.y+=f.speed*dt;f.x+=Math.sin(now*.00032+f.phase)*f.drift*dt;f.rotation+=f.spin*dt;
-   if(f.y>height+f.size*3){f.y=-f.size*rand(2,10);f.x=rand(0,width);}
-   if(f.x>width+12)f.x=-12;else if(f.x< -12)f.x=width+12;
-  }
-  drawSnow();
-  // Temporizador CPU moderado: no depende de requestAnimationFrame/GPU.
-  timer=window.setTimeout(tick,48);
- }
- function start(){if(!timer&&enabled&&!document.hidden&&!REDUCED&&ctx){last=Date.now();timer=window.setTimeout(tick,48);}}
- function stop(){if(timer){clearTimeout(timer);timer=0;}}
+ function removeSnow(){if(snowLayer){snowLayer.remove();snowLayer=null;}}
  function activate(value){
-  value=!!value;if(value===enabled)return;enabled=value;
-  document.documentElement.classList.toggle("sc-navidad",value);
-  if(value){makeGarland();makeSnow();drawSnow();start();}
-  else{stop();if(canvas){canvas.remove();canvas=null;ctx=null;flakes=[];}removeGarland();}
+  value=!!value;if(value===enabled)return;enabled=value;document.documentElement.classList.toggle("sc-navidad",value);
+  if(value){makeGarland();makeSnow();}else{removeGarland();removeSnow();}
  }
  async function refresh(){
   if(document.hidden)return;
   try{const r=await fetch(DATA_URL+"?navidad="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();activate(d.navidad===true);}
-  catch(e){/* Si falla la red, se conserva el último estado aplicado. */}
+  catch(e){/* Se conserva el último estado conocido si no hay conexión. */}
  }
- window.addEventListener("resize",()=>{if(canvas){resize();drawSnow();}},{passive:true});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else{drawSnow();start();refresh();}});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
  refresh();
- // Mantiene la misma cadencia de comprobación que la publicación automática H4.
- setInterval(refresh,300000);
+ // Mantiene la cadencia existente: H4 publica datos y la web consulta cada 5 minutos.
+ window.setInterval(refresh,300000);
 })();
