@@ -2840,29 +2840,3 @@ html.sc-navidad .site-footer{border-top:0;background-image:radial-gradient(circl
 html.sc-navidad .btn-primary{box-shadow:0 3px 12px rgba(180,105,154,.16);}
 @media(max-width:600px){.sc-xmas-garland svg{width:100%;max-height:none}.sc-xmas-flake{opacity:.72!important}}
 
-
-
-/* V87 — pequeños adornos navideños repartidos por las páginas. Son estáticos,
-   decorativos, no interceptan clics y no dependen de GPU ni de animaciones. */
-html.sc-navidad .page-hero,
-html.sc-navidad .hero,
-html.sc-navidad .detail-layout{position:relative;isolation:isolate;}
-.sc-xmas-page-sprig{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;color:#b33d55;}
-.sc-xmas-page-sprig>span{position:absolute;top:18px;font-family:Georgia,serif;font-size:clamp(44px,6vw,78px);line-height:1;opacity:.34;text-shadow:0 2px 0 rgba(255,255,255,.7);}
-.sc-xmas-sprig-left{left:clamp(8px,4vw,54px);transform:rotate(-28deg);}
-.sc-xmas-sprig-right{right:clamp(8px,4vw,54px);transform:scaleX(-1) rotate(-28deg);color:#4d8056;}
-html.sc-navidad .page-hero>*:not(.sc-xmas-page-sprig),
-html.sc-navidad .hero>*:not(.sc-xmas-page-sprig),
-html.sc-navidad .detail-layout>*:not(.sc-xmas-page-sprig){position:relative;z-index:1;}
-.sc-xmas-heading-flourish{display:block;margin:0 auto 9px;color:#b98c4b;font-size:13px;letter-spacing:5px;line-height:1.2;text-shadow:0 1px 0 #fff;}
-html.sc-navidad .section-heading h2::after{content:" ✧";color:#c79bda;text-shadow:0 1px 0 #fff;font-size:.72em;white-space:nowrap;}
-html.sc-navidad .site-footer{position:relative;border-top:0;background-image:radial-gradient(circle at 8% 18%,rgba(211,74,95,.12) 0 4px,transparent 5px),radial-gradient(circle at 92% 18%,rgba(185,151,218,.16) 0 5px,transparent 6px);}
-.sc-xmas-footer-flourish{color:#b88b4d;font-size:17px;letter-spacing:8px;line-height:1;margin:0 auto 20px;text-shadow:0 1px 0 #fff;}
-html.sc-navidad .cta-band{position:relative;}
-html.sc-navidad .cta-band::after{content:"❄";position:absolute;right:22px;top:12px;color:rgba(185,151,218,.45);font-size:30px;pointer-events:none;}
-@media(max-width:600px){
- .sc-xmas-page-sprig>span{top:8px;font-size:34px;opacity:.25;}
- .sc-xmas-sprig-left{left:7px}.sc-xmas-sprig-right{right:7px}
- .sc-xmas-footer-flourish{font-size:14px;letter-spacing:5px;margin-bottom:15px;}
- html.sc-navidad .cta-band::after{right:10px;top:8px;font-size:22px;}
-}
