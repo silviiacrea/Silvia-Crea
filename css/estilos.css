@@ -2812,3 +2812,16 @@ body[data-page="home"] .home-slider-wrapper>#specialties-grid.has-slider>.item-c
 @media(max-width:700px){
   #products-grid.balanced-card-grid > .item-card > .item-content { min-height:310px!important; }
 }
+
+/* V79 · Decoración navideña opcional, activada exclusivamente desde GESTIÓN WEB!Y3 */
+.sc-xmas-snow{position:fixed;inset:0;z-index:9000;width:100%;height:100%;pointer-events:none;display:block}
+.sc-xmas-lights{position:fixed;z-index:8999;top:0;left:0;right:0;height:27px;pointer-events:none;overflow:hidden;
+ background:linear-gradient(180deg,transparent 0 8px,#344b3b 8px 10px,transparent 10px) center top/100% 14px no-repeat}
+.sc-xmas-bulb{position:absolute;top:10px;left:calc((var(--i) * 100% / 12));width:8px;height:12px;border-radius:45% 45% 50% 50%;
+ background:#d94343;box-shadow:0 0 7px currentColor;transform:translateX(-50%);animation:sc-xmas-glow 2.8s ease-in-out infinite alternate}
+.sc-xmas-bulb:nth-child(4n+2){background:#f4d66d;animation-delay:-.8s}
+.sc-xmas-bulb:nth-child(4n+3){background:#6ebd8a;animation-delay:-1.6s}
+.sc-xmas-bulb:nth-child(4n+4){background:#8c9ee8;animation-delay:-.4s}
+@keyframes sc-xmas-glow{0%,100%{opacity:.68;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.3)}}
+@media(prefers-reduced-motion:reduce){.sc-xmas-bulb{animation:none;opacity:.85}}
+@media(max-width:600px){.sc-xmas-lights{height:21px}.sc-xmas-bulb{width:6px;height:9px;top:9px}}

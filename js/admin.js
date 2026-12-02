@@ -63,7 +63,7 @@ async function checkPublishedVersion(){
    return date;})()
  ]);
  if(results[0].status==='fulfilled'){
-  version.textContent='v'+results[0].value;
+  version.textContent='V'+results[0].value;
   info.textContent='Versión leída directamente de gestion-privada.html publicada.';
  }else{
   version.textContent='No disponible';
