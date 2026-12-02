@@ -1,4 +1,4 @@
-/* Silvia Crea · Modo Navidad V82
+/* Silvia Crea · Modo Navidad V83
    Decoración SVG ligera y nieve mediante animaciones CSS nativas.
    No utiliza Canvas, WebGL, requestAnimationFrame ni bucles JavaScript por fotograma. */
 (()=>{
@@ -82,29 +82,53 @@
  }
  function removeGarland(){if(garland){garland.remove();garland=null;}}
 
- // Copo SVG de seis brazos con ramificaciones, no puntos ni círculos simples.
+ // Copo SVG de seis brazos con ramificaciones. El movimiento se calcula
+ // con un temporizador JS y cambios de top/left: no depende de CSS animations,
+ // Canvas, WebGL, requestAnimationFrame ni de la aceleración por hardware.
+ let snowTimer=null,lastSnowTime=0,flakes=[];
  function snowflakeSvg(){
   const s=svgEl("svg",{viewBox:"-24 -24 48 48",focusable:"false","aria-hidden":"true"});
-  const g=svgEl("g",{fill:"none",stroke:"#fff", "stroke-width":2.15,"stroke-linecap":"round","stroke-linejoin":"round"});
+  const g=svgEl("g",{fill:"none",stroke:"#fff","stroke-width":2.15,"stroke-linecap":"round","stroke-linejoin":"round"});
   for(let i=0;i<6;i++){
    const a=i*Math.PI/3,dx=Math.sin(a),dy=-Math.cos(a),px=Math.cos(a),py=Math.sin(a);
    const x=dx*19,y=dy*19,bx=dx*11,by=dy*11;
-   g.appendChild(svgEl("path",{d:`M0 0 L${x} ${y} M${bx} ${by} l${-px*6-dx*1} ${-py*6-dy*1} M${bx} ${by} l${px*6-dx*1} ${py*6-dy*1}`}));
+   g.appendChild(svgEl("path",{d:`M0 0 L${x} ${y} M${bx} ${by} l${-px*6-dx} ${-py*6-dy} M${bx} ${by} l${px*6-dx} ${py*6-dy}`}));
   }
   s.appendChild(g);s.appendChild(svgEl("circle",{cx:0,cy:0,r:2.1,fill:"#fff"}));return s;
  }
+ function paintSnow(now){
+  if(!snowLayer||document.hidden)return;
+  const dt=Math.min(.35,Math.max(.016,(now-lastSnowTime)/1000));lastSnowTime=now;
+  const width=Math.max(1,innerWidth);
+  for(const f of flakes){
+   f.y+=f.speed*dt;f.phase+=f.sway*dt;f.angle+=f.spin*dt;
+   if(f.y>110){f.y=-rand(8,28);f.x=rand(-3,103);f.phase=rand(0,Math.PI*2);}
+   const x=f.x+Math.sin(f.phase)*f.drift;
+   f.el.style.top=f.y.toFixed(2)+"vh";
+   f.el.style.left=(x/100*width).toFixed(1)+"px";
+   f.el.style.transform=`rotate(${f.angle.toFixed(1)}deg)`;
+  }
+ }
+ function startSnowClock(){
+  if(snowTimer||document.hidden||!snowLayer)return;
+  lastSnowTime=performance.now();
+  snowTimer=window.setInterval(()=>paintSnow(performance.now()),50);
+ }
+ function stopSnowClock(){if(snowTimer){clearInterval(snowTimer);snowTimer=null;}}
  function makeSnow(){
   if(snowLayer)return;
   snowLayer=document.createElement("div");snowLayer.className="sc-xmas-snow-layer";snowLayer.setAttribute("aria-hidden","true");
-  const count=innerWidth<600?14:22;
+  const count=innerWidth<600?14:24;
   for(let i=0;i<count;i++){
-   const flake=document.createElement("span");flake.className="sc-xmas-flake";
-   const size=rand(12,30),duration=rand(22,39),delay=rand(-duration,0),drift=rand(-90,90);
-   flake.style.setProperty("--flake-size",size+"px");flake.style.setProperty("--static-top",rand(3,96)+"vh");flake.style.setProperty("--fall-duration",duration+"s");flake.style.setProperty("--fall-delay",delay+"s");flake.style.setProperty("--drift",drift+"px");flake.style.setProperty("--sway",rand(3,8)+"s");flake.style.left=rand(0,100)+"%";flake.style.opacity=rand(.48,.9).toFixed(2);flake.appendChild(snowflakeSvg());snowLayer.appendChild(flake);
+   const el=document.createElement("span");el.className="sc-xmas-flake";
+   const size=rand(13,31),duration=rand(22,39);
+   el.style.width=size+"px";el.style.height=size+"px";el.style.opacity=rand(.52,.92).toFixed(2);
+   el.appendChild(snowflakeSvg());snowLayer.appendChild(el);
+   flakes.push({el,x:rand(0,100),y:rand(-100,100),speed:100/duration,drift:rand(.4,2.4),phase:rand(0,Math.PI*2),sway:rand(.45,1.15),angle:rand(0,360),spin:rand(-24,24)});
   }
-  document.body.appendChild(snowLayer);
+  document.body.appendChild(snowLayer);startSnowClock();
  }
- function removeSnow(){if(snowLayer){snowLayer.remove();snowLayer=null;}}
+ function removeSnow(){stopSnowClock();flakes=[];if(snowLayer){snowLayer.remove();snowLayer=null;}}
  function activate(value){
   value=!!value;if(value===enabled)return;enabled=value;document.documentElement.classList.toggle("sc-navidad",value);
   if(value){makeGarland();makeSnow();}else{removeGarland();removeSnow();}
@@ -114,7 +138,7 @@
   try{const r=await fetch(DATA_URL+"?navidad="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();activate(d.navidad===true);}
   catch(e){/* Se conserva el último estado conocido si no hay conexión. */}
  }
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSnowClock();else{startSnowClock();refresh();}});
  refresh();
  // Mantiene la cadencia existente: H4 publica datos y la web consulta cada 5 minutos.
  window.setInterval(refresh,300000);
