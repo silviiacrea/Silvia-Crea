@@ -1,4 +1,4 @@
-/* Silvia Crea · Modo Navidad V86
+/* Silvia Crea · Modo Navidad V87
    Decoración SVG ligera y nieve mediante animaciones CSS nativas.
    No utiliza Canvas, WebGL, requestAnimationFrame ni bucles JavaScript por fotograma. */
 (()=>{
