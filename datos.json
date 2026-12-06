@@ -50,6 +50,21 @@
       "album": "bastones",
       "categoria": "Crochet",
       "descripcionFicha": ""
+    },
+    {
+      "nombre": "Amigurumi Árbol de navidad",
+      "descripcion": "Árbol de navidad tejido a mano a crochet",
+      "precio": 15,
+      "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/arbol/arbolito.jpg",
+      "stock": 1,
+      "descripcionCompleta": "Árbol de navidad tejido a mano a crochet. Medidas: 9cm x 19,5cm",
+      "imagenGrande": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/arbol/arbolito.jpg",
+      "destacado": true,
+      "oferta": false,
+      "precioOferta": "",
+      "album": "arbol",
+      "categoria": "Amigurumis",
+      "descripcionFicha": ""
     }
   ],
   "especialidades": [
@@ -154,6 +169,16 @@
       "descripcionFicha": "",
       "album": "",
       "categoria": "Crochet"
+    },
+    {
+      "nombre": "Amigurumi Árbol de navidad",
+      "imagen": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/arbol/arbolito.jpg",
+      "descripcion": "Árbol de navidad tejido a mano a crochet",
+      "descripcionCompleta": "Árbol de navidad tejido a mano a crochet",
+      "imagenGrande": "https://f003.backblazeb2.com/file/silviacreacatalogo/catalogo/arbol/arbolito.jpg",
+      "descripcionFicha": "",
+      "album": "",
+      "categoria": "Amigurumis"
     }
   ],
   "categoriasTienda": [
